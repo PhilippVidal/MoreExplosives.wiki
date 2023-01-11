@@ -9,6 +9,7 @@ When using a timer as a trigger, the player can adjust the countdown between a m
 When using a receiver as the trigger, the player has to connect the receiver to a detonator. 
 Detonators can be connected to multiple receivers and have several different modes that allow the player to select a single explosive or detonate all connected explosives at once. 
 
+Several aspects of these items can be [configured](https://github.com/PhilippVidal/MoreExplosives/wiki/Configuration) to fit a server and their intended usage.
 
 
 
