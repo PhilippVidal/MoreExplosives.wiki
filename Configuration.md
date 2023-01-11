@@ -94,11 +94,44 @@ class MOE_Settings
 };
 
 ```
+
+## Detonators
+Detonators are a signal source for receivers. 
+```cpp
+class MOE_Settings 
+{		
+	//How many receivers can be connected to this source at once? 
+	maxConnectedReceivers = 3;
+
+	//What is the maximum range at which a receiver can be triggered (in meters)? 
+	maxRange = 100;
+
+	//Which types of receivers can be connected to this source?
+	connectableReceivers[] = {
+		"MOE_Receiver_Homemade"
+	};
+
+	//How likely is this source to fail when triggering a signal? (0 - 1)
+	failureChance = 0;
+
+	//How likely is this source to trigger a signal when it becomes ruined? (0 - 1)
+	triggerOnRuinedChance = 0;
+
+	//Which modes are available on this detonator? (MOE_EDetonatorModes)
+	//0 = SAFE
+	//1 = ALL
+	//2 = SINGLE
+	detonatorModes[] = {
+		0, 1, 2
+	};
+};
+```
+
 ## Triggers
 All triggers have settings for a light that shows up when the trigger is armed. 
 For receivers this is a single rgb color, timers can have multiple colors (to visualize the current progress of the countdown).
 ### Receivers
-```cs
+```cpp
 class MOE_Settings
 {
 	//How many sources can be connected?
@@ -107,8 +140,9 @@ class MOE_Settings
 	//Can a source be connected when the parent explosive is already armed? (0 or 1)
 	canBeConnectedToWhenExplosiveArmed = 1;
 
-	class Light : Light
+	class Light
 	{
+                //Color to show while explosive is armed. 
 		colors[] = {
 			0, 1, 0
 		};
@@ -123,6 +157,7 @@ class MOE_Settings
 class MOE_Settings
 {
 	//Min & max time that can be set on the timer (in seconds)
+        //If minTimer == maxTimer -> disables opening the configuration UI
 	minTimer = 15;
 	maxTimer = 300;
 
@@ -132,7 +167,7 @@ class MOE_Settings
 	//How much faster the tickrate becomes on each stage change
 	//Example: 
 	//	Initial Tickrate = 2 => ticks every 2 seconds
-	//  On first stage change => ticks every 1 second
+	//      On first stage change => ticks every 1 second
 	// 	On seconds stage change => ticks every 0.5 seconds
 	tickSpeedIncreaseFactor = 2;
 
@@ -149,7 +184,7 @@ class MOE_Settings
 	//Sound to use for the beeping effect
 	beepingSoundset = "MOE_SoundSet_Beeping";
 
-	class Light : Light
+	class Light
 	{
 		//Light colors for each timer stage 
 		// Stage 0: Green
@@ -165,7 +200,7 @@ class MOE_Settings
 		brightness = 2;
 	};
 
-	//NoiseParams for A.I.
+	//NoiseParams for A.I. when beeping occurs
 	class Noise
 	{			
 		strength=200;
@@ -173,5 +208,4 @@ class MOE_Settings
 	};			
 };
 ```
-## Detonators
 # How to configure
