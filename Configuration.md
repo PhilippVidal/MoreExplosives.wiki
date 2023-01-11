@@ -1,5 +1,5 @@
 This mod does not use a json file, the entire configuration process happens inside a config.cpp file. 
-This means that configuration requires a custom server mod that includes the adjusted config values, but it enables inheritance of settings and is less prone to errors. An explanation of how to add a custom config file can be found under [How to configure](https://github.com/PhilippVidal/MoreExplosives/wiki/Configuration#how-to-configure).
+This means that configuration requires a custom server mod that includes the adjusted config values, but it enables inheritance of settings and is less prone to errors. An explanation of how to configure the config file can be found under [How to configure](https://github.com/PhilippVidal/MoreExplosives/wiki/Configuration#how-to-configure).
 
 # Mod Settings
 ```cpp
@@ -315,7 +315,7 @@ class MOE_Settings
 # How to configure
 
 Configuration of this mod is done through a config.cpp file and is essentially just overriding config values of the existing items and classes.
-An example for what this looks like for the default settings of the mod can be found [here](https://github.com/PhilippVidal/MoreExplosives/blob/main/MoreExplosives/Config/config.cpp) and there are several example files for reference located [here](https://github.com/PhilippVidal/MoreExplosives/tree/main/Configuration%20Files).
+An example for what this looks like for the default settings of the mod can be found [here](https://github.com/PhilippVidal/MoreExplosives/blob/main/MoreExplosives/Config/config.cpp) and there are example files for reference located [here](https://github.com/PhilippVidal/MoreExplosives/tree/main/Configuration%20Files).
 
 The configuration requires that you know how to pack a .pbo file (this will not be explained here, but there are plenty of tutorials that can be easily found through a quick google search).
 The following code can be used as a template to build your custom settings upon: 
