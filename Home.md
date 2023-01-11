@@ -7,17 +7,18 @@ In addition to this, the mod offers a similar raiding experience to the [Breachi
 
 | Item | Classname |
 | --- | --- | 
-| | MOE_Explosive_Homemade |
-| | MOE_Explosive_Military |
-| | MOE_Detonator_Homemade |
-| | MOE_Detonator_Military |
-| | MOE_Receiver_Homemade | 
-| | MOE_Receiver_Homemade | 
-| | MOE_Receiver_Homemade | 
-| | MOE_Receiver_Homemade | 
-| | MOE_Receiver_Homemade | 
-| | MOE_Receiver_Homemade | 
-| | MOE_Receiver_Homemade | 
+| Homemade Explosive | MOE_Explosive_Homemade |
+| Military C4 | MOE_Explosive_Military |
+| Homemade Detonator | MOE_Detonator_Homemade |
+| Military Detonator | MOE_Detonator_Military |
+| Homemade Receiver | MOE_Receiver_Homemade | 
+| Military Receiver | MOE_Receiver_Military | 
+| Homemade Timer | MOE_Timer_Homemade | 
+| Military Timer | MOE_Timer_Military | 
+| Stick of C4 | MOE_C4_Stick | 
+| Bottle of Gunpowder | MOE_Gunpowder | 
+| Bottle of Sulfurpowder | MOE_Sulfurpowder | 
+| Bottle of Charcoalpowder | MOE_Charcoalpowder | 
 
 
 
