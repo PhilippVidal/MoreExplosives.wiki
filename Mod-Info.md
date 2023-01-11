@@ -2,7 +2,7 @@ More Explosives is a mod for DayZ that adds several new types of explosives.
 These explosives can be remote detonated or triggered through the use of a timer. 
 In addition to this, the mod offers a similar raiding experience to the [Breachingcharge mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1827241477).
 
-### Classnames
+# Classnames
 
 | Item | Classname |
 | --- | --- | 
@@ -19,7 +19,7 @@ In addition to this, the mod offers a similar raiding experience to the [Breachi
 | Bottle of Sulfurpowder | MOE_Sulfurpowder | 
 | Bottle of Charcoalpowder | MOE_Charcoalpowder | 
 
-### Crafting Recipes
+# Crafting Recipes
 
 | Item | Recipe |
 | --- | --- | 
