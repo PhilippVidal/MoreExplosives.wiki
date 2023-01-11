@@ -1,5 +1,5 @@
 # Usage
-* Distribution and modifications of this mod (e.g., repacking) are **not** allowed. 
+* Distribution and modifications of this mod (i.e., repacking) are **not** allowed. 
 * Derivatives are not allowed either, unless explicit permission has been given. 
 
 # Monetization
