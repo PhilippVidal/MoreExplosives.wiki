@@ -718,6 +718,11 @@ class CfgVehicles
 		{
 			class DamageZones
 			{
+                                //This is where the inheritance inside the config file comes in handy
+                                //Wall_Base_Up inherits from Wall_Base_Down, this means the damage multipliers for the explosive
+                                //set here will also apply to Wall_Base_Up
+                                //This makes the configuration a lot easier, especially if there are a lot of 
+                                //damage zones that have inheritance (see Watchtower)
 				class Wall_Base_Down
 				{
 					class MOE_Settings
