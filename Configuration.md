@@ -322,13 +322,18 @@ The following code can be used as a template to build your custom settings upon:
 ```cpp
 class CfgPatches
 {
+    //Change the class name to whatever you like
     class CustomMOEConfig
     {
         units[]={};
         weapons[]={};
         requiredVersion=0.1;
+
+        //This ensures that the adjusted values are loaded after the original default configuration of the mod (and therefore override it)
+        //If you are using items from other mods (e.g., BBP), make sure that you add their CfgPatches class to 
+        //the required addons to ensure the correct load order
         requiredAddons[] = {
-            "MoreExplosives_Config"
+            "MoreExplosives_Config"   
         };
     };
 };
