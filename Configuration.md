@@ -208,4 +208,113 @@ class MOE_Settings
 	};			
 };
 ```
+# Ammo Settings 
+The settings for ammo types are best explained on a specific example. 
+The following code snippet shows the class definition for the homemade explosive ammo. 
+```cpp
+class MOE_Ammo_ExplosionHomemade : MOE_Ammo_ExplosionBase
+{	
+        //Max damage range of the explosive in meters  
+	indirectHitRange = 5;
+
+        //which particle to play
+	particle = "explosion_landmine_01";
+
+        //What sound to use for the explosion
+        soundSetExplosion[] = {
+		"Landmine_Explosion_SoundSet",
+		"Landmine_Explosion_Tail_SoundSet"
+	};
+
+        //Vanilla DayZ damage system
+	class DamageApplied
+	{
+		type="FragGrenade";
+		class Health
+		{
+			damage = 150;
+		};
+		class Blood
+		{
+			damage = 0;
+		};
+		class Shock
+		{
+			damage = 50;
+		};
+	};
+
+        //Custom MOE Settings
+	class MOE_Settings 
+	{
+                //Custom base building damage 
+		damage = 1000;
+
+                //In which range will the max damage be dealt? 
+                //Between this range and the max range the damage will fall off linearly
+		fullDamageRange = 2;
+
+                //Orientation offset for the particle
+                //Most particle face upwards, custom ones might not though
+		particleOrientation = "0 -90 0";
+	};
+};
+```
+
+# Base Building Object Settings
+Similar to the items of the mod, base building objects also make use of the `MOE_Settings` subclass to configure them for the custom base damage.
+One part of the base building settings is located in the root of the class definition, while the other parts are located in each of the damagezones of the object (See `Fence` and `Watchtower` classes [here](https://github.com/PhilippVidal/MoreExplosives/blob/main/MoreExplosives/Config/config.cpp)).
+## Object Settings 
+```cpp
+class MOE_Settings
+{
+	//Entity multipliers for each explosive type
+	//if not defined defaults to 1
+	class DamageMultipliers
+	{
+		MOE_Explosive_Homemade = 1;
+		MOE_Explosive_Military = 1;
+	};
+
+	//Manually determined order in which the damage zones are damaged
+	//zones that are not listed get appended at the end
+        //Damage Zones are defined under `Classname/DamageSystem/DamageZones/` for base building items
+        //In this example some of the damage zones for DayZ's Fences are used
+	damageZonePriorities[]= 
+	{
+		"Wall_Metal_Up",
+		"Wall_Metal_Down",
+		"Wall_Wood_Up",
+		"Wall_Wood_Down",
+		"Wall_Base_Up",
+		"Wall_Base_Down"
+	};
+};
+```
+## Damage zone settings 
+```cpp 
+class MOE_Settings
+{
+	//Which construction parts (not damage zones!) have to 
+	//be destroyed (i.e., not build) for this zone to be damageable
+	//i.e., as long as "wall_metal_down" or "wall_wood_down" are build, this zone will not be damaged
+	requiredDestroyedParts[]={
+		"wall_metal_down",
+		"wall_wood_down"
+	};
+
+	//Damagezone multipliers for each explosive type
+	//if not defined defaults to 1
+	class DamageMultipliers
+	{
+		MOE_Explosive_Homemade = 13;
+		MOE_Explosive_Military = 13;
+	};
+};
+```
 # How to configure
+
+Configuration of this mod is done through a config.cpp file and is essentially just overriding config values of the existing items and classes.
+An example for what this looks like for the default settings of the mod can be found [here](https://github.com/PhilippVidal/MoreExplosives/blob/main/MoreExplosives/Config/config.cpp) and there are several example files for reference located [here](https://github.com/PhilippVidal/MoreExplosives/tree/main/Configuration%20Files).
+
+
