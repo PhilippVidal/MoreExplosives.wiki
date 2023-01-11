@@ -9,6 +9,8 @@ When using a timer as a trigger, the player can adjust the countdown between a m
 When using a receiver as the trigger, the player has to connect the receiver to a detonator. 
 Detonators can be connected to multiple receivers and have several different modes that allow the player to select a single explosive or detonate all connected explosives at once. 
 
+The explosives make use of DayZ's damage system to damage most items in the game, but apply damage differently to base building objects to allow for creater configuration when it comes to base raiding. 
+
 Several aspects of these items can be [configured](https://github.com/PhilippVidal/MoreExplosives/wiki/Configuration) to fit a server and their intended usage.
 
 
