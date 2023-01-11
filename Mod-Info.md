@@ -3,7 +3,8 @@ These explosives can be remote detonated or triggered through the use of a timer
 In addition to this, the mod offers a similar raiding experience to the [Breachingcharge mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1827241477).
 
 Explosives have to be combined with a triggering device (e.g., a timer or receiver) to be useful.
-Once n appropriate trigger has been attached, the explosive can be armed (i.e., connected to the attached trigger), this locks the trigger to the explosive and enables the explosive to detonate.  
+Once an appropriate trigger has been attached, the explosive can be armed (i.e., connected to the attached trigger), this locks the trigger to the explosive and enables the explosive to detonate.  
+Additionally, an armed explosive can also be mounted on a surface to lock it into place, requiring a player to dismount it in order to pick it up again. 
 
 When using a timer as a trigger, the player can adjust the countdown between a min and max value and start the timer. 
 When using a receiver as the trigger, the player has to connect the receiver to a detonator. 
