@@ -390,7 +390,7 @@ class CfgVehicles
         };
 };
 ```
-Note that instead of completely replacing arrays in the config (e.g., armTools, disarmTools & defuseTools) you can also add/remove from them by using `+=` and `-=` instead when defining them.
+Note that instead of completely replacing arrays in the config (e.g., armTools, disarmTools & defuseTools) you can also add to/remove from them by using `+=` and `-=` instead when defining them.
 
 
 ## Step 4
