@@ -386,7 +386,8 @@ class CfgVehicles
 Note that instead of completely replacing arrays in the config (e.g., armTools, disarmTools & defuseTools) you can also add/remove from them by using `+=` and `-=` instead when defining them.
 
 
-
+## Step 4
+Pack the `config.cpp` you created into a PBO and load it like any other mod.
 
 
 
