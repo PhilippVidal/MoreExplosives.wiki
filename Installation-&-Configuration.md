@@ -4,7 +4,7 @@
 3. Copy the bikey from the key folder into the key folder of your server.
 4. Load the mod on your server. How this is done depends on how you are hosting your server, if you are using a .bat file or similar you can add _@MoreExplosives_ to the mod list (_-mod:..._)
 
-#Configuration
+# Configuration
 This mod does not use a json file, the entire configuration process happens inside a config.cpp file. 
 This means that configuration requires a custom server mod that includes the adjusted config values, but it enables inheritance of settings and is less prone to errors. An explanation of how to configure the config file can be found under [How to configure](https://github.com/PhilippVidal/MoreExplosives/wiki/Configuration#how-to-configure).
 
