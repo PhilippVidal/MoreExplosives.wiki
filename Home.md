@@ -43,5 +43,11 @@ Several aspects of these items can be [configured](https://github.com/PhilippVid
 | Military C4 | 2x Stick of C4 |
 | Bottle of Gunpowder (Quantity Result: 100) | Charcoalpowder (Quantity Cost: 100) + Sulfurpowder (Quantity Cost: 100) |
 
+# Planned Content
+* New types of explosives 
+* New types of explosion behaviors
+* Raid Notifications 
+* Single target raiding (i.e., functionality of the [Breachingcharge mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1827241477))
 
+# Known Issues
 
