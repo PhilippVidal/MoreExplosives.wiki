@@ -95,7 +95,7 @@ class Your_Custom_Explosive_Classname : MOE_ExplosiveBase
 		return "0 0 0";
 	}
 	
-	//Yaw, Pitch, Roll
+	//Yaw, Pitch, Roll in degrees
 	override vector GetPlacementRotationOffset()
 	{
 		return "0 0 0";
