@@ -255,7 +255,7 @@ class MOE_Ammo_ExplosionHomemade : MOE_Ammo_ExplosionBase
 	class MOE_Settings 
 	{
                 //Custom base building damage 
-                //The final damage dealt to an base building object's damage zone 
+                //The final damage dealt to a base building object's damage zone 
                 //is calculated the following way for each explosive type:
                 //Final damage = ammo damage * object multiplier * damage zone multiplier * distance multiplier
 		damage = 1000;
