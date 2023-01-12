@@ -1,6 +1,7 @@
 # Usage
 * Distribution and modifications of this mod (i.e., repacking) are **not** allowed. 
 * Derivatives are not allowed either, unless explicit permission has been given. 
+* If you are not allowed to use the Breachingcharge mod for DayZ, you are also not allowed to use this mod.
 
 # Monetization
 * Using this mod on monetized servers is not allowed without prior permission.
