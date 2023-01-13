@@ -90,7 +90,13 @@ class Fence : BaseBuildingBase
 };
 ```
 ## Distance Multiplier
-The distance multiplier is always a value from `0` to `1` and depends on how far the explosion is from the position of the damage zone that is being damaged. The value itself falls of linearly to the edge of the damage radius, if a full damage range is defined, this multiplier will be 1 within this range and then fall of linearly to 0 to the edge of the damage radius.
+The distance multiplier is always a value in the range of `[0 .. 1]` and depends on how far the explosion is from the position of the damage zone that is being damaged. The value itself falls of linearly to the edge of the damage radius, if a full damage range is defined, this multiplier will be 1 within this range and then fall of linearly to 0 to the edge of the damage radius.
+
+Assuming the damage zone is within the full damage range (`distance multiplier = 1.0`), the damage to the `Wall_Base_Down` damage zone of a `Fence` when using a explosive that uses `MOE_Ammo_ExplosionHomemade` as its ammo type (i.e., a Homemade Explosive), the following damage calculation takes place (using values from the example code snippets):
+
+`1000` * `1` * `13` * `1` = `13000` max. damage dealt
+
+By default, the `Wall_Base_Down` damage zone of a fence has `12000` health, so a homemade explosive is able to zero this zone (and destroy the associated building part) with a single explosion. Depending on how the damage is configured and what exactly the goal is, it might be a good idea to have the max. damage dealt be slighlty higher than the damage needed to destroy a damage zone, otherwise an explosion might fall just short of destroying a damage zone because it was slighlty too far away.  
 
 # How to affect which damage zones can be damaged and in what order 
 ## Damage Zone Priority
