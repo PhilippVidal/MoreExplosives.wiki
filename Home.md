@@ -7,15 +7,15 @@ Explosives have to be combined with a triggering device (e.g., a timer or receiv
 Once an appropriate trigger has been attached, the explosive can be armed (i.e., connected to the attached trigger), this locks the trigger to the explosive and enables the explosive to detonate.  
 Additionally, an armed explosive can also be mounted on a surface to lock it into place, requiring a player to dismount it in order to pick it up again. 
 
-When using a timer as a trigger, the player can adjust the countdown between a min and max value and start the timer. 
+When using a timer as a trigger, the player can adjust the countdown between a min. and max. value and start the timer. 
+If the min. timer equals the max. timer the player can't configure the countdown (i.e., similar behaviour to the Breachingcharge mod).
+
 When using a receiver as the trigger, the player has to connect the receiver to a detonator. 
-Detonators can be connected to multiple receivers and have several different modes that allow the player to select a single explosive or detonate all connected explosives at once. 
+Detonators can be connected to multiple receivers and have several different modes that allow the player to select a single explosive, detonate all connected explosives at once, or make the detonator safe to prevent accidents (default keybind for this is `B`). 
 
 The explosives make use of DayZ's damage system to damage most items in the game, but apply damage differently to base building objects in order to allow for greater configuration when it comes to base raiding. 
 
 Several aspects of these items can be [configured](https://github.com/PhilippVidal/MoreExplosives/wiki/Configuration) to fit a server and their intended usage.
-
-
 
 
 # Classnames
