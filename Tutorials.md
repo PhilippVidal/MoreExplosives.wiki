@@ -101,8 +101,14 @@ By default, the `Wall_Base_Down` damage zone of a fence has `12000` health, so a
 ## Where to find the health values of damage zones and which construction parts they are associated with
 The health values for each damage zone can be found in the config entry of a base building object, for `Fences` and `Watchtowers` this config can be found in `DZ\gear\camping\config.cpp`.
 
-The config path for the health value is `CfgVehicles [Classname] DamageSystem DamageZones [Damage Zone Name] Health hitpoints`.
-The associated construction part(s) can be found there as well `CfgVehicles [Classname] DamageSystem DamageZones [Damage Zone Name] componentNames`
+The config path for the health value is:
+
+`CfgVehicles [Classname] DamageSystem DamageZones [Damage Zone Name] Health hitpoints`.
+
+
+The associated construction part(s) can be found there as well:
+
+`CfgVehicles [Classname] DamageSystem DamageZones [Damage Zone Name] componentNames`
 
 ```cpp
 class CfgVehicles
