@@ -96,7 +96,40 @@ Assuming the damage zone is within the full damage range (`distance multiplier =
 
 `1000` * `1` * `13` * `1` = `13000` max. damage dealt
 
-By default, the `Wall_Base_Down` damage zone of a fence has `12000` health, so a homemade explosive is able to zero this zone (and destroy the associated building part) with a single explosion. Depending on how the damage is configured and what exactly the goal is, it might be a good idea to have the max. damage dealt be slighlty higher than the damage needed to destroy a damage zone, otherwise an explosion might fall just short of destroying a damage zone because it was slighlty too far away.  
+By default, the `Wall_Base_Down` damage zone of a fence has `12000` health, so a homemade explosive is able to zero this zone (and destroy the associated building part) with a single explosion. Depending on how the damage is configured and what exactly the goal is, it might be a good idea to have the max. damage dealt be slighlty higher than the damage needed to destroy a damage zone, otherwise an explosion might fall just short of destroying a damage zone because it was slighlty too far away. 
+
+## Where to find the health values of damage zones and which construction parts they are associated with
+The health values for each damage zone can be found in the config entry of a base building object, for `Fences` and `Watchtowers` this config can be found in `DZ\gear\camping\config.cpp`.
+
+The config path for the health value is `CfgVehicles [Classname] DamageSystem DamageZones [Damage Zone Name] Health hitpoints`.
+The associated construction part(s) can be found there as well `CfgVehicles [Classname] DamageSystem DamageZones [Damage Zone Name] componentNames`
+
+```cpp
+class CfgVehicles
+{
+	class Fence: BaseBuildingBase
+	{
+		class DamageSystem
+		{
+			class DamageZones
+			{
+				class Wall_Base_Down
+				{
+					class Health
+					{
+						hitpoints=12000;					
+					};		
+					
+					componentNames[]=
+					{
+						"wall_base_down"
+					};					
+				};	
+			};
+		};
+	};
+};
+```
 
 # How to affect which damage zones can be damaged and in what order 
 ## Damage Zone Priority
