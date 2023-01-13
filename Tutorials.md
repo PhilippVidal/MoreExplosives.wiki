@@ -90,8 +90,59 @@ class Fence : BaseBuildingBase
 ## Distance Multiplier
 The distance multiplier is always a value from `0` to `1` and depends on how far the explosion is from the position of the damage zone that is being damaged. The value itself falls of linearly to the edge of the damage radius, if a full damage range is defined, this multiplier will be 1 within this range and then fall of linearly to 0 to the edge of the damage radius.
 
+# How to affect which damage zones can be damaged and in what order 
+## Damage Zone Priority
+Each base building object can have a string array added to their `MOE_Settings` subclass that changes the order in which the damage zones are damaged.
+The remaining damage zones that are not listed in this array will be appended at the end of it automatically. 
+For example the following configuration will make it so that `Metal` and `Wood` damage zones (and therefore also their assigned building parts) are handled before the `Base` damage zones of the wall.
+```cpp
+class Fence : BaseBuildingBase
+{
+	class MOE_Settings
+	{
 
- 
+		//Manually determined order in which the damage zones are damaged
+		//zones that are not listed get appended at the end
+		damageZonePriorities[]= 
+		{
+			"Wall_Metal_Up",
+			"Wall_Metal_Down",
+			"Wall_Wood_Up",
+			"Wall_Wood_Down",
+			"Wall_Base_Up",
+			"Wall_Base_Down"
+		};
+	};
+};
+``` 
+## Required Destroyed Parts 
+Each damage zone on a base building object can have a string array of construction parts (not damage zones!) defined that prevent damaging this specific zone. Damaging a damage zone will be skipped if at least one of the parts in this array is currently build.
+For example the following configuration prevents damaging the `Wall_Base_Down` damage zone while either the `wall_metal_down` or `wall_wood_down` parts are constructed.
+```cpp
+class Fence : BaseBuildingBase
+{
+	class DamageSystem
+	{
+		class DamageZones
+		{
+			class Wall_Base_Down
+			{
+				class MOE_Settings
+				{
+					//Which construction parts (not damage zones!) have to 
+					//be destroyed (i.e., not build) for this zone to be damageable
+					//i.e., as long as "wall_metal_down" or "wall_wood_down" are build, this zone will not be damaged
+					requiredDestroyedParts[]={
+						"wall_metal_down",
+						"wall_wood_down"
+					};
+					
+				};
+			};
+		};
+	};
+};
+```
 # How to add new explosives
 
 There are 3 steps to adding a new basic type of explosive:
