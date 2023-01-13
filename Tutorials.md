@@ -1,3 +1,97 @@
+# How to calculate the damage to base building objects
+Explosives do not use the default damage system to deal damage to objects inherited from the `BaseBuildingBase` class (but they do for anything else!). 
+The basic formula for damage done to each damage zone on a base building object is `damage dealt = ammo damage * entity multiplier * damage zone multiplier * distance multiplier`.
+## Ammo damage
+The damage for each ammo type used by the explosives is defined inside the `CfgAmmo` class inside a config file.
+The damage values inside the `DamageApplied` subclass are used for vanilla DayZ damage calculations, while the damage value inside the `MOE_Settings` subclass is used as the base damage to base building objects. (By default, Homemade Explosives do 1000 damage, Military Explosives do 2000 damage)
+```cpp
+class CfgAmmo
+{
+	class MOE_Ammo_ExplosionBase;
+	class MOE_Ammo_ExplosionHomemade : MOE_Ammo_ExplosionBase
+	{	
+		indirectHitRange = 5;
+		particle = "explosion_landmine_01";
+		class DamageApplied
+		{
+			type="FragGrenade";
+			class Health
+			{
+                                //This is the damage done for all objects that do not inherit from the BaseBuildingBase class 
+                                //i.e., the damage for the vanilla DayZ damage system
+				damage=150;
+			};
+			class Blood
+			{
+				damage=0;
+			};
+			class Shock
+			{
+				damage=50;
+			};
+		};
+
+		class MOE_Settings 
+		{
+                        //This is the base damage used for base building objects
+			damage = 1000;
+			fullDamageRange = 2;
+			particleOrientation = "0 -90 0";
+		};
+	};
+};
+```
+## Entity Multiplier
+Each base building object can have an entity multiplier per explosive type (i.e., classname), this defaults to `1` if it is not defined 
+```cpp
+class Fence : BaseBuildingBase
+{
+	class MOE_Settings
+	{
+		//Entity multipliers for each explosive type
+		//if not defined defaults to 1
+		class DamageMultipliers
+		{
+			MOE_Explosive_Homemade = 1;
+			MOE_Explosive_Military = 1;
+		};
+
+
+	};
+};
+```
+## Damage Zone Multiplier
+Each damage zone on a base building object can have its own multiplier as well, just like the Entity Multiplier this also defaults to 1 if not defined 
+```cpp
+class Fence : BaseBuildingBase
+{
+	class DamageSystem
+	{
+		class DamageZones
+		{
+			class Wall_Base_Down
+			{
+				class MOE_Settings
+				{
+					//Damagezone multipliers for each explosive type
+					//if not defined defaults to 1
+					class DamageMultipliers
+					{
+						MOE_Explosive_Homemade = 13;
+						MOE_Explosive_Military = 13;
+					};
+				};
+			};
+
+                };
+	};
+};
+```
+## Distance Multiplier
+The distance multiplier is always a value from `0` to `1` and depends on how far the explosion is from the position of the damage zone that is being damaged. The value itself falls of linearly to the edge of the damage radius, if a full damage range is defined, this multiplier will be 1 within this range and then fall of linearly to 0 to the edge of the damage radius.
+
+
+ 
 # How to add new explosives
 
 There are 3 steps to adding a new basic type of explosive:
