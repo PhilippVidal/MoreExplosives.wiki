@@ -1,6 +1,7 @@
 # How to calculate the damage to base building objects
 Explosives do not use the default damage system to deal damage to objects inherited from the `BaseBuildingBase` class (but they do for anything else!). 
-The basic formula for damage done to each damage zone on a base building object is `damage dealt = ammo damage * entity multiplier * damage zone multiplier * distance multiplier`.
+The basic formula for damage done to each damage zone on a base building object is:
+`damage dealt = ammo damage * entity multiplier * damage zone multiplier * distance multiplier`.
 ## Ammo damage
 The damage for each ammo type used by the explosives is defined inside the `CfgAmmo` class inside a config file.
 The damage values inside the `DamageApplied` subclass are used for vanilla DayZ damage calculations, while the damage value inside the `MOE_Settings` subclass is used as the base damage to base building objects. (By default, Homemade Explosives do 1000 damage, Military Explosives do 2000 damage)
