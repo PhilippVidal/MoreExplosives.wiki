@@ -11,7 +11,7 @@ When using a timer as a trigger, the player can adjust the countdown between a m
 If the min. timer equals the max. timer the player can't configure the countdown (i.e., similar behaviour to the Breachingcharge mod).
 
 When using a receiver as the trigger, the player has to connect the receiver to a detonator. 
-Detonators can be connected to multiple receivers and have several different modes that allow the player to select a single explosive, detonate all connected explosives at once, or make the detonator safe to prevent accidents (default keybind for this is `B`). 
+Detonators can be connected to multiple receivers and have several different modes that allow the player to select a single explosive, detonate all connected explosives at once, or make the detonator safe to prevent accidents (default keybind for this is `B`, but this can be changed in the control settings). 
 
 The explosives make use of DayZ's damage system to damage most items in the game, but apply damage differently to base building objects in order to allow for greater configuration when it comes to base raiding. 
 
