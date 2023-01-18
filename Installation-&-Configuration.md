@@ -81,7 +81,7 @@ class CfgMoreExplosives
 ```
 
 ## Raid Scheduling
-By default, all times are listed as `UTC`, adjustments to a particular timezone can be made by editing `timeZoneOffset` though. Timeslots can be defined through the `timeSlots` array. Each time slot is made up of a pair of float-values which represent the time on a 24-hour clock. Keep in mind that the minute values of these time slots are not in the range of [0 .. 60] but `[0 .. 1]`, so for example 3:47 pm (15:47) translates to `15.7834`. To add a timeslot, override the particular subclass for the weekday with your timeslot values. Should you want to have the same timeslots on each day, you can also override the `Weekday` subclass instead, the time slots will be inherited accordingly.
+By default, all times are listed as `UTC`, adjustments to a particular timezone can be made by editing `timeZoneOffset` though. Timeslots can be defined through the `timeSlots` array. Each time slot is made up of a pair of float-values which represent the time on a 24-hour clock. Keep in mind that the minute values of these time slots are not in the range of [0 .. 60] but `[0 .. 1]`, so for example 3:47 pm (15:47) translates to `15.7834`. To add a timeslot, override the particular subclass for the weekday with your time slot values. Should you want to have the same time slots on each day, you can also override the `Weekday` subclass instead, the time slots will be inherited accordingly.
 
 # Item Settings
 The majority of settings that can be configured for each item of the mod are encapsuled in a class called `MOE_Settings`.
