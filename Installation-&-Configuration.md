@@ -79,6 +79,11 @@ class CfgMoreExplosives
 	};
 };
 ```
+
+## Raid Scheduling
+This mod has a build in raid schedule system that can be configured through a config file. By default, all times are listed as `UTC`, adjustments to a particular timezone can be made by editing `timeZoneOffset` though. Timeslots can be defined through the `timeSlots` array. Each time slot is made up of a pair of float-values which represent the time on a 24-hour clock. Keep in mind that the minute values of these time slots are not in the range of [0 .. 60] but `[0 .. 1]`, so for example 3:47 pm (15:47) translates to `15.7834`.
+
+
 # Item Settings
 The majority of settings that can be configured for each item of the mod are encapsuled in a class called `MOE_Settings`.
 The code snippets for the different types of items are supposed to be placed inside the the item class definition inside the config.cpp file. 
