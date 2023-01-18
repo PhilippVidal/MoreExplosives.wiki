@@ -36,6 +36,47 @@ class CfgMoreExplosives
 	baseBuildingEntitiesToPreload[] = {
 		"Watchtower"
 	};
+
+
+        //Is raiding only possible during the set time slots? 
+        //If enabled, explosives can still be detonated but will not deal damage to base building objects 
+	raidSchedulingEnabled = 0;
+
+        //Only relevant if raid scheduling is enabled 
+	class RaidScheduling
+	{
+		//Offset in hours from UTC (Coordinated Universal Time)
+		//Does not automatically account for summer/winter/daylight savings time!
+		timeZoneOffset = 1;
+		
+		//Override this if you want to easily apply the same time slots to each day 
+		class Weekday
+		{
+			timeSlots[] = {};
+		};
+
+		class Monday : Weekday
+		{
+			//Example: raiding possible from 1:30 am till 9:49 am 
+			//	   and from noon till 6 pm
+			//timeSlots[] = {
+			//	1.5, 9.81667,    //1:30 am till 9:49 am
+			//	12.0, 18.0	 //noon till 6 pm
+			//};
+		};
+
+		class Tuesday : Weekday {};
+
+		class Wednesday : Weekday {};
+
+		class Thursday : Weekday {};
+
+		class Friday : Weekday {};
+
+		class Saturday : Weekday {};
+
+		class Sunday : Weekday {};
+	};
 };
 ```
 # Item Settings
