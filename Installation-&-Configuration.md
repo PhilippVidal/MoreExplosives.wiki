@@ -40,6 +40,7 @@ class CfgMoreExplosives
 
         //Is raiding only possible during the set time slots? 
         //If enabled, explosives can still be detonated but will not deal damage to base building objects 
+        //This setting is shown in the description of the explosives to inform players when raiding is possible
 	raidSchedulingEnabled = 0;
 
         //Only relevant if raid scheduling is enabled 
