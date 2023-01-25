@@ -441,7 +441,7 @@ class CfgVehicles
 Note that instead of completely replacing arrays in the config (e.g., armTools, disarmTools & defuseTools) you can also add to/remove from them by using `+=` and `-=` instead when defining them.
 
 
-## Step 4 Pack into PBO
+## Step 4 Pack custom config into a PBO
 Pack the `config.cpp` you created into a PBO, sign it with your bikey and load it like any other mod.
 
 This can be done with Addon Builder (DayZ Tools) or Mikero's Tools. The following shows the basics of this process using DayZ Tool's Addon Builder. 
@@ -451,7 +451,8 @@ This can be done with Addon Builder (DayZ Tools) or Mikero's Tools. The followin
 Create 2 folders, one that simply contains the `config.cpp` file you created and a second one (usually prepended by an `@`) that contains a folder called `Addons`. The first folder is the source for packing, the second one that contains the Addon folder is the packing destination. 
 
 ![Screenshot_4](https://user-images.githubusercontent.com/56507722/214673586-abe887c8-7f40-4caf-870b-38d6fdecad0c.png)
-### Step 4.3 Open Addon Builder and set the paths accordingly
+### Step 4.3 Setup Addon Builder
+Open Addon Builder and set the paths accordingly
 ![Screenshot_1](https://user-images.githubusercontent.com/56507722/214674518-e58213a0-c3f0-478d-aa90-1222b656f483.png)
 ![Screenshot_3](https://user-images.githubusercontent.com/56507722/214674563-0851e473-1706-4d48-a339-1c5856fafabb.png)
 ### Step 4.4 Signing the PBO
