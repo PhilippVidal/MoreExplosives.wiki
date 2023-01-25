@@ -375,14 +375,14 @@ class MOE_Settings
 Configuration of this mod is done through a config.cpp file and is essentially just overriding config values of the existing items and classes.
 An example for what this looks like for the default settings of the mod can be found [here](https://github.com/PhilippVidal/MoreExplosives/blob/main/MoreExplosives/Config/config.cpp) and there are example files for reference located [here](https://github.com/PhilippVidal/MoreExplosives/tree/main/Configuration%20Files).
 
-The configuration requires that you know how to pack a .pbo file (this will not be explained here, but there are plenty of tutorials that can be easily found through a quick google search).
+The configuration requires that you know how to pack a .pbo file (this will not be explained in detail here, but there are plenty of tutorials that can be easily found through a quick google search).
 Here's a quick step-by-step guide on how to setup your custom config file.
 
-## Step 1
-Create a new config.cpp file. This can be done by creating a new text file and renaming it to `config.cpp`.
+## Step 1 Create a config.cpp file 
+This can be done by creating a new text file and renaming it to `config.cpp`.
 
-## Step 2
-Setup your `CfgPatches` class inside the `config.cpp` file.
+## Step 2 Setting up CfgPatches
+Setup your `CfgPatches` class inside the `config.cpp` file (see codeblock below).
 In this specific case it's mainly used for ensuring that your custom config gets loaded after the original mod and its settings.
 ```cpp
 class CfgPatches
@@ -403,7 +403,7 @@ class CfgPatches
     };
 };
 ```
-## Step 3
+## Step 3 Adjust settings inside config
 Add whatever settings you want to adjust to your new `config.cpp` file. 
 For example, if you want the to automatically delete locks after they have been removed from a raided base building object, you would add the following code beneath the `CfgPatches` class: 
 ```cpp 
@@ -441,8 +441,28 @@ class CfgVehicles
 Note that instead of completely replacing arrays in the config (e.g., armTools, disarmTools & defuseTools) you can also add to/remove from them by using `+=` and `-=` instead when defining them.
 
 
-## Step 4
-Pack the `config.cpp` you created into a PBO and load it like any other mod.
+## Step 4 Pack into PBO
+Pack the `config.cpp` you created into a PBO, sign it with your bikey and load it like any other mod.
+
+This can be done with Addon Builder (DayZ Tools) or Mikero's Tools. The following shows the basics of this process using DayZ Tool's Addon Builder. 
+
+### Step 4.1 Download and setup DayZ Tools through Steam
+### Step 4.2 Create folders for packing
+Create 2 folders, one that simply contains the `config.cpp` file you created and a second one (usually prepended by an `@`) that contains a folder called `Addons`. The first folder is the source for packing, the second one that contains the Addon folder is the packing destination. 
+
+![Screenshot_4](https://user-images.githubusercontent.com/56507722/214673586-abe887c8-7f40-4caf-870b-38d6fdecad0c.png)
+### Step 4.3 Open Addon Builder and set the paths accordingly
+![Screenshot_1](https://user-images.githubusercontent.com/56507722/214674518-e58213a0-c3f0-478d-aa90-1222b656f483.png)
+![Screenshot_3](https://user-images.githubusercontent.com/56507722/214674563-0851e473-1706-4d48-a339-1c5856fafabb.png)
+### Step 4.4 Signing the PBO
+In the options of Addon Builder you can set your private bikey (this can be created using DayZ Tool's DS Utils, make sure you never share your private key, only use it for signing your PBOs!)
+
+![Screenshot_2](https://user-images.githubusercontent.com/56507722/214675055-d3775e8b-23aa-4945-9325-9a44d402962d.png)
+
+Alternatively, you can manually sign the PBO file after it has been packed.
+### Step 4.5 Pack the PBO
+Your custom config should now be packed into its own PBO/mod (assuming there are no errors in the config file). This file can be loaded like a normal mod. To upload it to the Steam Workshop you can use DayZ Tool's Publisher.  
+![Screenshot_5](https://user-images.githubusercontent.com/56507722/214675892-9b04e2a2-4e01-44f7-8b1d-45de33000a7f.png)
 
 
 
