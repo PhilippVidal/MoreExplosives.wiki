@@ -453,6 +453,7 @@ Create 2 folders, one that simply contains the `config.cpp` file you created and
 ![Screenshot_4](https://user-images.githubusercontent.com/56507722/214673586-abe887c8-7f40-4caf-870b-38d6fdecad0c.png)
 ### Step 4.3 Setup Addon Builder
 Open Addon Builder and set the paths accordingly
+
 ![Screenshot_1](https://user-images.githubusercontent.com/56507722/214674518-e58213a0-c3f0-478d-aa90-1222b656f483.png)
 ![Screenshot_3](https://user-images.githubusercontent.com/56507722/214674563-0851e473-1706-4d48-a339-1c5856fafabb.png)
 ### Step 4.4 Signing the PBO
