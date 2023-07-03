@@ -12,24 +12,41 @@ This means that configuration requires a custom server mod that includes the adj
 ```cpp
 class CfgMoreExplosives 
 {
-	//Can only object with door-like construction parts be raided? (i.e., any built construction part has 'is_gate = 1' set)
-	doorRaidOnlyEnabled = 0;
-
-	//Is custom damage for base building object enabled? 
-	//If set to 0 explosives will act like vanilla dayz explosives
-	customDamageEnabled = 1;
-
 	//Can base building objects only be raided with MOE explosives? 
 	raidOnlyWithMOE = 0;
 
-	//Should locks be deleted after an object has successfully been raided?
+	//Is raiding only possible during the set timeslots? 
+	raidSchedulingEnabled = 0;
+
+	//Can only object with door-like construction parts be raided? (i.e., any built construction part has 'is_gate = 1' set)
+	doorRaidOnlyEnabled = 0;
+
+	//Should locks be deleted after an object has successfully been raided? 
+	//Without this enabled vanilla dayz locks will usually drop to the ground when the object/part gets destroyed
 	deleteLocks = 0;
 
-	//Should the base be destroyed after an object has been successfully been raided? 
+	//Should the base be destroyed after an object has successfully been raided? 
+	//Some parts on base building objects are marked as being a "base" for the object (e.g., the two wooden logs on each side of vanilla dayz fences)
+	//Those parts are generally unaffected by damage, but enabling this option will delete them automatically once all other parts are destroyed
 	destroyBaseAfterDestruction = 0;
 
+	//Should explosives be attached to whatever target (if any) they are placed on?
+	//For example explosives that are placed on the gate of a fence will move with the gate when it is opened
+	parentExplosivesToTarget = 1;
+
+
+	//0 = No Area Damage will be dealt to base building objects (also turn on damagePlacementTargetDirectly for this!)
+	//1 = Any base building object hit by a vanilla dayz explosion will be hit
+	//2 = Any base building object that is within the set radius will be hit (manual sphere check)
+	areaDamageMode = 1;
+
+	//Which damage system should be used to damage base building objects? 
+	//0 = DayZ	(Vanilla)
+	//1 = MOE	(Modified)
+	selectedDamageSystem = 1;
+
 	//Which base building objects should be cached on 
-	//server start-up instead of during server session?
+	//server start-up instead of during the server session?
 	//Useful for objects that have many different damage zones and 
 	//therefore a lot of data to cache, which could lead to performance issues 
 	//when loaded during the actual server session  
@@ -37,17 +54,12 @@ class CfgMoreExplosives
 		"Watchtower"
 	};
 
-
-        //Is raiding only possible during the set time slots? 
-        //If enabled, explosives can still be detonated but will not deal damage to base building objects 
-        //This setting is shown in the description of the explosives (only when enabled) to inform players when raiding is possible
-	raidSchedulingEnabled = 0;
-
-        //Only relevant if raid scheduling is enabled 
+	//Only relevant if raid scheduling is enabled 
 	class RaidScheduling
 	{
 		//Offset in hours from UTC (Coordinated Universal Time)
 		//Does not automatically account for summer/winter/daylight savings time!
+		//e.g. UTC Time = 5pm, Local Time = 7pm => offset = 2
 		timeZoneOffset = 1;
 		
 		//Override this if you want to easily apply the same time slots to each day 
@@ -58,11 +70,11 @@ class CfgMoreExplosives
 
 		class Monday : Weekday
 		{
-			//Example: raiding possible from 1:30 am till 9:49 am 
-			//	   and from noon till 6 pm
+			//Example: 	raiding possible from 1:30 am till 9:49 am 
+			//			and from noon till 6 pm
 			//timeSlots[] = {
 			//	1.5, 9.81667,    //1:30 am till 9:49 am
-			//	12.0, 18.0	 //noon till 6 pm
+			//	12.0, 18.0	     //noon till 6 pm
 			//};
 		};
 
@@ -105,24 +117,28 @@ class MOE_Settings
 
 	//How likely is the explosive to explode when it becomes ruined? (0 - 1)
 	explodeOnRuinedChance = 0.0;
-	
 	//How likely are the attachments to become ruined when the explosive becomes ruined? (0 - 1)
-	//Is only relevant for when the explosive is getting ruined by something other than it exploding, 
-	//as exploding also deletes the explosive afterwards 
 	ruinAttachmentsOnRuinedChance = 1.0;
 
 	//Does the explosive have to be mounted to be able to explode? (0 or 1)
 	hasToBeMounted = 0;
-	
-	//Can the explosive take damage while mounted?
+	//Can the explosive take damage while mounted or armed?
 	canTakeDamageWhileMounted = 0;
-	
-	//Can the explosive take damage while armed? 
 	canTakeDamageWhileArmed = 0;
-	
-	//Can the explosive only deal damage to objects that have a door-like part?
+	//Can this explosive only be used to raid doors? (based on whether an object has a construction part with is_gate = 1)
 	canOnlyRaidDoors = 0;
-	
+
+	//Can this explosive only damage the target is was placed on, no other base building object?
+	canOnlyDamagePlacementTarget = 0;
+	//Can this explosive only be mounted during a raid schedule slot?
+	canOnlyMountDuringSchedule = 0;
+
+	//On which targets can the explosive be mounted? 
+	//0 = Everywhere
+	//1 = Only on Base Building objects
+	//2 = Only on selected objects (marked in config)
+	mountingMode = 2;
+
 	//Which explosion behaviour does this explosive use?
 	//Explosion Behaviours determine how the explosive detonates
 	//For example "MOE_SingleExplosion" just spawns a single explosion at the location of the explosive 
