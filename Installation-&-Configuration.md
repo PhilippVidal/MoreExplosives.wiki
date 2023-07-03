@@ -350,6 +350,28 @@ class MOE_Settings
 		MOE_Explosive_Military = 1;
 	};
 
+	//Which explosive types can be mounted on this object? (0 or 1)
+	//if not defined defaults to 0 (false)
+	//requires "selected only" mounting mode to be set on explosive
+	//class MountableExplosives
+	//{
+	//	MOE_Explosive_Homemade = 1;
+	//	MOE_Explosive_Military = 1;
+	//};
+			
+	//Which parts can the explosive be mounted on? (0 or 1)
+        //Having a sub-class for a specific explosive type defined enables this feature (hence why it's commented-out by default)
+        //Does not work when mounting mode is set to "Everywhere"
+        //Part names can be found under "CfgVehicles <OBJECT_TYPE> Construction <MAIN_PART_NAME> <PART_NAME>"
+	//Currently this does not work with BBP
+	//class MountableParts
+	//{
+	//	class MOE_Explosive_Homemade
+	//	{
+	//		wall_metal_up = 1;
+	//	};
+	//};
+
 	//Manually determined order in which the damage zones are damaged
 	//zones that are not listed get appended at the end
         //Damage Zones are defined under `Classname/DamageSystem/DamageZones/` for base building items
