@@ -354,11 +354,11 @@ class MOE_Settings
 	//Which explosive types can be mounted on this object? (0 or 1)
 	//if not defined defaults to 0 (false)
 	//requires "selected only" mounting mode to be set on explosive
-	//class MountableExplosives
-	//{
-	//	MOE_Explosive_Homemade = 1;
-	//	MOE_Explosive_Military = 1;
-	//};
+	class MountableExplosives
+	{
+		MOE_Explosive_Homemade = 1;
+		MOE_Explosive_Military = 1;
+	};
 			
 	//Which parts can the explosive be mounted on? (0 or 1)
         //Having a sub-class for a specific explosive type defined enables this feature (hence why it's commented-out by default)
