@@ -32,6 +32,7 @@ class CfgMoreExplosives
 
 	//Should explosives be attached to whatever target (if any) they are placed on?
 	//For example explosives that are placed on the gate of a fence will move with the gate when it is opened
+        //Currently does not work with BBP
 	parentExplosivesToTarget = 1;
 
 
